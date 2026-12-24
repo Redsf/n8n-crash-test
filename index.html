@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Crash Test for n8n: find what breaks before your customers do</title>
+  <meta name="description" content="Drop in an n8n workflow. 25 checks show what fails, where, and how to fix it. It all runs in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://redsf.github.io/n8n-crash-test/">
+  <meta property="og:title" content="Crash Test for n8n">
+  <meta property="og:description" content="Drop in an n8n workflow. 25 checks show what fails, where, and how to fix it. It all runs in your browser.">
+  <meta property="og:image" content="https://redsf.github.io/n8n-crash-test/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An n8n workflow with its weak steps marked, next to the words: Find what breaks your n8n workflow before your customers do">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=add,arrow_forward,bolt,build,check_circle,cloud_off,content_copy,data_usage,download,edit_off,experiment,fit_screen,key_off,lock,notifications_off,person_alert,play_arrow,psychology_alt,remove,repeat,schedule,search_off,upload_file,warning&display=block">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/canvas.css">
+  <link rel="stylesheet" href="css/report.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-screen="home">
+  <header class="top">
+    <button type="button" class="brand" data-go="home"><img src="favicon.svg" alt="" width="22" height="22">Crash Test for n8n</button>
+    <nav class="tabs" aria-label="Progress">
+      <button type="button" data-go="home">Upload</button>
+      <button type="button" data-go="work" disabled>Check</button>
+      <button type="button" data-go="report" disabled>Report</button>
+    </nav>
+    <p class="private"><span class="icon" aria-hidden="true">lock</span>Stays in your browser</p>
+  </header>
+
+  <main>
+    <section class="screen home" id="home" aria-labelledby="title">
+      <div class="hero">
+        <h1 id="title">Find what breaks your n8n workflow before your customers do</h1>
+        <p class="lead">Drop it in. 25 checks show what fails, where, and how to fix it.</p>
+        <label class="drop">
+          <span class="plus" aria-hidden="true"><span class="icon">add</span></span>
+          <strong>Drop your workflow file here</strong>
+          <span class="button main"><span class="icon" aria-hidden="true">upload_file</span>Choose a file</span>
+          <input type="file" id="file" accept=".json,application/json" aria-label="Choose a workflow file">
+        </label>
+        <div class="paste">
+          <label for="paste">Or paste the workflow</label>
+          <textarea id="paste" rows="1" spellcheck="false" autocomplete="off" aria-describedby="error how"></textarea>
+          <p id="how">In n8n, open your workflow, press Ctrl+A then Ctrl+C (Cmd on a Mac), and paste here.</p>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </div>
+
+      <section class="samples" aria-labelledby="samples-title">
+        <h2 id="samples-title">No file handy? Try one of these</h2>
+        <div id="samples"></div>
+      </section>
+
+      <section class="covers" aria-labelledby="covers-title">
+        <h2 id="covers-title">What gets checked</h2>
+        <div class="cover-lists">
+          <div><h3>How it copes with a bad day</h3><ul id="cover-disasters"></ul></div>
+          <div><h3>How it is built</h3><ul id="cover-build"></ul></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="screen work" id="work" aria-labelledby="work-title" hidden>
+      <div class="stage-slot" id="slot-work">
+        <div class="scene" id="scene">
+          <svg class="canvas" id="canvas" role="img" aria-label="Your workflow"></svg>
+          <div class="zoom" role="group" aria-label="Canvas view">
+            <button type="button" id="fit" aria-label="Fit workflow to view" title="Fit to view"><span class="icon" aria-hidden="true">fit_screen</span></button>
+            <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><span class="icon" aria-hidden="true">add</span></button>
+            <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><span class="icon" aria-hidden="true">remove</span></button>
+          </div>
+        </div>
+      </div>
+      <aside class="panel" id="review">
+        <h1 id="work-title" tabindex="-1"></h1>
+        <dl class="facts" id="facts"></dl>
+        <h2>Apps and tools it uses</h2>
+        <ul class="apps" id="apps"></ul>
+        <label class="alarm" id="alarm-row" hidden><input type="checkbox" id="alarm">I have an error workflow set for this one (copied steps don’t include that setting)</label>
+        <p class="error" id="work-error" role="alert" hidden></p>
+        <button type="button" class="button main big" id="start"><span class="icon" aria-hidden="true">experiment</span>Check this workflow</button>
+      </aside>
+      <aside class="panel scan" id="scan" hidden>
+        <h1 id="scan-title" tabindex="-1">Checking your workflow</h1>
+        <div class="bar" id="bar" role="progressbar" aria-label="Checks done" aria-valuemin="0"><span></span></div>
+        <p class="scan-count"><span id="scan-done"></span><strong id="scan-found"></strong></p>
+        <ol class="log" id="log"></ol>
+      </aside>
+    </section>
+
+    <section class="screen report" id="report" aria-labelledby="report-title" hidden>
+      <header class="report-head">
+        <div><h1 id="report-title" tabindex="-1"></h1><p id="report-note"></p></div>
+        <div class="actions">
+          <button type="button" class="button quiet" id="copy-fixes"><span class="icon" aria-hidden="true">content_copy</span><span>Copy fix list</span></button>
+          <button type="button" class="button main" data-go="home"><span class="icon" aria-hidden="true">add</span>Check another</button>
+        </div>
+      </header>
+      <div class="tiles">
+        <div class="tile score"><svg id="ring" viewBox="0 0 64 64" aria-hidden="true"></svg><p><strong id="score"></strong>disasters survived</p></div>
+        <div class="levels" id="levels" role="group" aria-label="Show problems"></div>
+        <a class="tile passed" href="#passed-title"><strong id="passed-count"></strong>checks passed</a>
+      </div>
+      <div class="board" id="board">
+        <ol class="problems" id="problems"></ol>
+        <div class="detail">
+          <div class="stage-slot" id="slot-report"></div>
+          <article class="advice" id="advice" aria-live="polite"></article>
+        </div>
+      </div>
+      <div class="quick" id="quick" hidden>
+        <div><h2 id="quick-title"></h2><p>Only steps that read data are changed, because repeating a read is harmless. Your own file stays as it is.</p></div>
+        <button type="button" class="button quiet" id="download"><span class="icon" aria-hidden="true">build</span>Download fixed copy</button>
+      </div>
+      <div class="lower">
+        <section><h2 id="passed-title">Checks passed</h2><ul class="passed-list" id="passed"></ul><p class="skipped" id="skipped"></p></section>
+        <section class="share" id="share">
+          <h2>Share your result</h2>
+          <canvas id="card" width="1200" height="630" role="img"></canvas>
+          <p>Your workflow’s name and steps are not in the picture.</p>
+          <div class="actions">
+            <button type="button" class="button quiet" id="save"><span class="icon" aria-hidden="true">download</span>Save picture</button>
+            <button type="button" class="button quiet" id="copy"><span class="icon" aria-hidden="true">content_copy</span><span>Copy picture</span></button>
+          </div>
+        </section>
+      </div>
+      <p class="honest">This report comes from reading the workflow’s settings and connections. It does not run the workflow, log in to your apps, or test your code, so try each fix in a copy first.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://redowanfarhan.com/"><img src="r7-logo.svg" alt="Redowan Farhan" width="64" height="40"></a>
+    <p>Made by <a href="https://redowanfarhan.com/">Redowan Farhan</a>. Not affiliated with n8n.</p>
+    <p>Icon licences: <a href="licenses/n8n.txt">n8n</a>, <a href="licenses/lucide.txt">Lucide</a></p>
+  </footer>
+</body>
+</html>

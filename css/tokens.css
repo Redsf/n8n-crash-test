@@ -1,0 +1,86 @@
+/* n8n's canvas colours, measured from real n8n screenshots (dark) and matched for light. */
+:root {
+  color-scheme: light dark;
+  --canvas: #f7f7f8;
+  --dot: #cfd0d4;
+  --panel: #ffffff;
+  --raised: #f1f1f3;
+  --line: #dcdde1;
+  --node: #ffffff;
+  --node-line: #c9cacf;
+  --port: #ffffff;
+  --port-line: #a2a3aa;
+  --field: #85868f;
+  --wire: #b3b4bb;
+  --ink: #1f1f23;
+  --soft: #5f6069;
+  --run: #cc4700;
+  --run-hover: #b03d00;
+  --good: #0b7a3b;
+  --good-line: #17a355;
+  --bad: #c4232b;
+  --bad-line: #e0343c;
+  --warn: #8f5600;
+  --running: #ff6900;
+  --bad-fill: #c4232b;
+  --warn-fill: #9a5b00;
+  --tidy-fill: #62636c;
+  --wash: #fff1e8;
+
+  --tone-plain: #3d3e46;
+  --tone-grey: #6d6e78;
+  --tone-blue: #2474dd;
+  --tone-purple: #5a5fe0;
+  --tone-violet: #8a4fd0;
+  --tone-coral: #e04a26;
+  --tone-orange: #ea5f00;
+  --tone-amber: #d97f12;
+  --tone-green: #0c9a43;
+  --tone-mint: #1f9d81;
+  --tone-teal: #0f98a0;
+  --tone-cyan: #1f93a8;
+  --tone-pink: #e52560;
+  --tone-rose: #d9486b;
+
+  --text: Geist, "Helvetica Neue", sans-serif;
+  --radius: 6px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #171717;
+    --dot: #323232;
+    --panel: #1f1f1f;
+    --raised: #2b2b2b;
+    --line: #353535;
+    --node: #2b2b2b;
+    --node-line: #464646;
+    --port: #2b2b2b;
+    --port-line: #636363;
+    --field: #7d7d82;
+    --wire: #4d4d4d;
+    --ink: #f4f4f5;
+    --soft: #b0b0b4;
+    --good: #4ddb8a;
+    --good-line: #23b463;
+    --bad: #ff8b8b;
+    --bad-line: #ef4a50;
+    --warn: #ffb966;
+    --wash: #2b1d14;
+
+    --tone-plain: #e5e5e5;
+    --tone-grey: #a5a5ad;
+    --tone-blue: #58abff;
+    --tone-purple: #898fff;
+    --tone-violet: #b48de6;
+    --tone-coral: #ff7755;
+    --tone-orange: #ff6900;
+    --tone-amber: #ffb966;
+    --tone-green: #00c950;
+    --tone-mint: #86decc;
+    --tone-teal: #33d6db;
+    --tone-cyan: #7dd6e3;
+    --tone-pink: #ff4d80;
+    --tone-rose: #f188a2;
+  }
+}

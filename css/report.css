@@ -1,0 +1,87 @@
+.report { width: min(100%, 84rem); margin-inline: auto; padding: 1.25rem 1.25rem 2.5rem; }
+.report-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.report-head h1 { font-size: 1.5rem; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.report-head p { margin-top: 0.15rem; color: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: none; }
+
+.tiles { display: grid; grid-template-columns: 1.5fr 3fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+.tiles.no-score { grid-template-columns: 3fr 1fr; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.tile { display: grid; align-content: center; min-height: 84px; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--soft); text-align: left; text-decoration: none; }
+.tile strong { display: block; font-size: 1.625rem; font-weight: 600; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+.score { grid-template-columns: auto 1fr; align-items: center; gap: 1rem; }
+#ring { width: 58px; height: 58px; }
+#ring circle { fill: none; stroke-width: 9; }
+#ring .good { stroke: var(--good-line); }
+#ring .bad { stroke: var(--bad-line); }
+.levels button { cursor: pointer; transition: border-color 140ms, background-color 140ms; }
+.levels button:disabled { cursor: default; }
+.levels button:not(:disabled):hover, .passed:hover { border-color: var(--field); }
+.levels button[aria-pressed="true"] { border-color: var(--running); box-shadow: inset 0 0 0 1px var(--running); }
+.levels .first:not(:disabled) strong { color: var(--bad); }
+.levels .soon:not(:disabled) strong { color: var(--warn); }
+.passed strong { color: var(--good); }
+
+.board { display: grid; grid-template-columns: 320px minmax(0, 1fr); margin-top: 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.board.clean { grid-template-columns: minmax(0, 1fr); }
+.board.clean .problems { display: none; }
+.problems { border-right: 1px solid var(--line); }
+.problems button { position: relative; display: grid; width: 100%; padding: 0.7rem 1rem 0.7rem 1.1rem; border: 0; border-bottom: 1px solid var(--line); background: none; line-height: 1.35; text-align: left; cursor: pointer; transition: background-color 140ms; }
+.problems button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--bad-line); }
+.problems .soon::before { background: var(--warn); }
+.problems .tidy::before { background: var(--field); }
+.problems button:hover, .problems button[aria-pressed="true"] { background: var(--raised); }
+.problems button:focus-visible { outline-offset: -2px; }
+.problems strong { font-weight: 500; }
+.problems small { font-size: 0.875rem; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail { min-width: 0; scroll-margin-top: 60px; }
+#slot-report { height: 300px; border-bottom: 1px solid var(--line); }
+.advice { padding: 1.1rem 1.25rem 1.4rem; overflow-wrap: anywhere; }
+.advice header { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.chip { padding: 0.15rem 0.6rem; border-radius: var(--radius); background: var(--tidy-fill); color: #fff; font-size: 0.8125rem; font-weight: 500; }
+.chip.first { background: var(--bad-fill); }
+.chip.soon { background: var(--warn-fill); }
+.chip.says { background: var(--raised); color: var(--good); }
+.chip.says.error { color: var(--bad); }
+.chip.says.waiting { color: var(--warn); }
+.advice h2 { font-size: 1.25rem; }
+.advice h3 { margin-top: 1rem; font-size: 0.875rem; font-weight: 500; color: var(--soft); }
+.advice p, .steps { max-width: 72ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.35rem; align-items: center; }
+.chips button { display: flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--canvas); font-size: 0.875rem; text-align: left; cursor: pointer; }
+.chips button:hover { border-color: var(--running); }
+.steps { display: grid; gap: 0.5rem; margin-top: 0.4rem; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0.6rem; counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--raised); font-size: 0.8125rem; font-weight: 600; }
+.advice > .button { margin-top: 1.1rem; }
+
+.quick { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 0.75rem; padding: 1rem 1.25rem; border-radius: 10px; background: var(--wash); }
+.quick h2 { font-size: 1.0625rem; }
+.quick p { color: var(--soft); }
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 2.5rem; margin-top: 2rem; align-items: start; }
+.lower h2 { font-size: 1.125rem; scroll-margin-top: 70px; }
+.passed-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; margin-top: 0.8rem; }
+.passed-list li { display: flex; gap: 0.5rem; line-height: 1.4; }
+.passed-list .icon { margin-top: 0.1rem; color: var(--good); font-variation-settings: "FILL" 1; }
+.skipped { margin-top: 1rem; max-width: 72ch; font-size: 0.875rem; color: var(--soft); }
+#card { display: block; width: 100%; height: auto; margin-top: 0.8rem; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
+.share p { margin: 0.6rem 0; font-size: 0.875rem; color: var(--soft); }
+.honest { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); max-width: none; font-size: 0.875rem; color: var(--soft); }
+
+@media (max-width: 1080px) {
+  .tiles { grid-template-columns: 1.5fr 1fr; }
+  .tiles.no-score { grid-template-columns: minmax(0, 1fr); }
+  .levels { grid-column: 1 / -1; grid-row: 2; }
+  .board { grid-template-columns: 260px minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .report { padding-inline: 1rem; }
+  .report-head, .quick { flex-direction: column; align-items: stretch; }
+  .actions .button { flex: 1; }
+  .board, .lower, .passed-list { grid-template-columns: minmax(0, 1fr); }
+  .problems { border-right: 0; }
+  #slot-report { height: 240px; border-top: 1px solid var(--line); }
+  .tile { min-height: 72px; padding: 0.6rem 0.8rem; }
+  .levels { gap: 0.5rem; }
+  .chips button { min-height: 40px; }
+}
