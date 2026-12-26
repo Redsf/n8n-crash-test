@@ -5,5 +5,6 @@
   "author": { "name": "Redowan Farhan", "url": "https://github.com/Redsf" },
   "homepage": "https://redsf.github.io/n8n-crash-test/",
   "repository": "https://github.com/Redsf/n8n-crash-test",
+  "license": "MIT",
   "keywords": ["n8n", "workflow", "automation", "testing", "error-handling"]
 }

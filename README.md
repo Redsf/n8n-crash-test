@@ -48,9 +48,11 @@ npm test
 | `skills` | The Claude skill, with its own copy of the engine (`npm run copy-engine` updates it) |
 | `test` | Tests for the engine and the skill |
 
-## Credits
+## Licence and credits
 
-- 32 step icons come from [n8n](https://github.com/n8n-io/n8n), modified, under the [Sustainable Use License](licenses/n8n.txt): free, non-commercial sharing only.
+The code is free to use under the [MIT licence](LICENSE), and so is the whole Claude skill folder. MIT does **not** cover the pictures below or the R7 logo:
+
+- 32 step icons (`GLYPHS` in `js/ui/node-icons.js`) come from [n8n](https://github.com/n8n-io/n8n), modified, under the [Sustainable Use License](licenses/n8n.txt): free, non-commercial sharing only.
 - 17 line icons come from [Lucide](licenses/lucide.txt) (ISC). One-colour app logos come from Simple Icons (CC0).
 - App names and logos belong to their owners.
 
