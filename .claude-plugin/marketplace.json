@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "n8n-crash-test",
+  "owner": { "name": "Redowan Farhan" },
+  "metadata": { "description": "Crash test for n8n workflows" },
+  "plugins": [
+    { "name": "n8n-crash-test", "source": "./", "description": "Finds what breaks an n8n workflow, fixes a copy, and proves it.", "category": "development" }
+  ]
+}

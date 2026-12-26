@@ -1,0 +1,9 @@
+{
+  "name": "n8n-crash-test",
+  "version": "0.1.0",
+  "description": "Crash test n8n workflows: 25 checks for silent failures, fixes in a copy, and proof that the fixes worked.",
+  "author": { "name": "Redowan Farhan", "url": "https://github.com/Redsf" },
+  "homepage": "https://redsf.github.io/n8n-crash-test/",
+  "repository": "https://github.com/Redsf/n8n-crash-test",
+  "keywords": ["n8n", "workflow", "automation", "testing", "error-handling"]
+}
